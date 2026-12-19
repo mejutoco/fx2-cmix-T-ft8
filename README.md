@@ -1,5 +1,10 @@
 # fx2-cmix-T-ft8 — Hutter Prize submission
 
+Development branch: experimental causal adaptation, a trained mixed precision output head, and Mac development /
+Linux validation tools are described in [HUTTER_DEVELOPMENT.md](HUTTER_DEVELOPMENT.md).
+No new >1% improvement or qualification claim has been verified. The sizes below
+are the original ft8 submission's historical measurements.
+
 Author: Jesus Mejuto. Date: 2026-10-10. License: GPL-3.0 (see `LICENSE`).
 
 This is [fx2-cmix-transformer-v1](https://github.com/astOwOlfo/fx2-cmix-transformer-v1)

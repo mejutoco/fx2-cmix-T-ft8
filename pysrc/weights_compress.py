@@ -35,7 +35,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from pysrc.export_weights import (
+from pysrc.tensor_format import (
     DTYPE_BF16_BITS,
     DTYPE_FLOAT32,
     DTYPE_INT8,
@@ -702,7 +702,7 @@ def main() -> None:
             f"({os.path.getsize(b)} bytes), round-trip verified bit-exact"
         )
     elif command == "decompress":
-        from pysrc.export_weights import write_tensor_file
+        from pysrc.tensor_format import write_tensor_file
 
         tensors = _read_compressed(a)
         write_tensor_file(

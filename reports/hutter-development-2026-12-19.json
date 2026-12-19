@@ -1,0 +1,585 @@
+{
+  "date": "2026-12-19",
+  "hutter_improvement_proven": false,
+  "default_model_replaced": false,
+  "base_commit": "6799899710f83c6d9c62fdb742ddbf489443671f",
+  "scope": "Mac development; framed component slices with fresh PPMD state. No full enwik9 or Linux eligibility result.",
+  "mixed_precision": {
+    "v1": {
+      "trainable_parameters": 39360,
+      "epochs": 6,
+      "learning_rate": 0.04,
+      "training_wall_seconds": 13.142891583032906,
+      "slices": [
+        {
+          "name": "train-0",
+          "split": "train",
+          "targets": 258220,
+          "baseline_loss": 1.3759328572892067,
+          "equivalent_q7_loss": 1.3759328924514698,
+          "initial_trace_error": 3.5162263101184976e-08,
+          "trained_loss": 1.3469494143618261,
+          "relative_loss_change_percent": -2.1064576497200727
+        },
+        {
+          "name": "train-1",
+          "split": "train",
+          "targets": 258284,
+          "baseline_loss": 1.3077023182674778,
+          "equivalent_q7_loss": 1.3077023398573877,
+          "initial_trace_error": 2.158990985989817e-08,
+          "trained_loss": 1.2798461918570632,
+          "relative_loss_change_percent": -2.1301580658907304
+        },
+        {
+          "name": "confirm-0",
+          "split": "confirmation",
+          "targets": 126748,
+          "baseline_loss": 0.7178800286908659,
+          "equivalent_q7_loss": 0.7178800213242252,
+          "initial_trace_error": -7.366640630834809e-09,
+          "trained_loss": 0.7139403239079929,
+          "relative_loss_change_percent": -0.5487971005486036
+        },
+        {
+          "name": "confirm-1",
+          "split": "confirmation",
+          "targets": 126242,
+          "baseline_loss": 0.35015642629453964,
+          "equivalent_q7_loss": 0.35015642545683895,
+          "initial_trace_error": -8.377006865956105e-10,
+          "trained_loss": 0.3443465134903605,
+          "relative_loss_change_percent": -1.6592335219037357
+        }
+      ],
+      "source_stream_sha256": "0ba4e4cff0375a4a21892562df7585fffa8baa4a9e44ac02e69ed9dea5e74d0d",
+      "baseline_weights_sha256": "82f85e263aec98f787997d39a78062322f3b8074a00c9b65535c71fe560adb89",
+      "feature_binary_sha256": "18aa4eeeca3483c2c9f2d4c66b7830896e8838d3e431b4c25e4c3f668f6354da",
+      "planned_slices": [
+        {
+          "name": "train-0",
+          "offset": 103142150,
+          "tokens": 262144,
+          "split": "train"
+        },
+        {
+          "name": "train-1",
+          "offset": 363259716,
+          "tokens": 262144,
+          "split": "train"
+        },
+        {
+          "name": "confirm-0",
+          "offset": 537564024,
+          "tokens": 131072,
+          "split": "confirmation"
+        },
+        {
+          "name": "confirm-1",
+          "offset": 550965287,
+          "tokens": 131072,
+          "split": "confirmation"
+        }
+      ],
+      "native_verification": {
+        "purpose": "Independent native decoding and trace checks for a trained output head.",
+        "hutter_improvement_proven": false,
+        "weights_bytes": 2949776,
+        "weights_sha256": "68d3c9df0f0075c6ea79dd667773f81c9ca5b446c2b7d84678d064a39bad312a",
+        "baseline_weights_bytes": 2934692,
+        "confirmation": [
+          {
+            "name": "confirm-0",
+            "target_tokens": 126748,
+            "baseline_loss": 0.7178800286908659,
+            "native_trained_loss": 0.7139403726818973,
+            "native_minus_offline_loss": 4.8773904359755704e-08,
+            "relative_loss_change_percent": -0.5487903063904676,
+            "exact_roundtrip_verified": true,
+            "encode_decode_prediction_traces_identical": true,
+            "probability_trace_sha256": "bf0e2312617a7ee27cf814b9b85d4fd92e5644193565b2e156a8a5f73200d2a2",
+            "encode_seconds": 24.553128415951505,
+            "decode_seconds": 24.452998416963965,
+            "ppmd_transport_archive_bytes": 26131
+          },
+          {
+            "name": "confirm-1",
+            "target_tokens": 126242,
+            "baseline_loss": 0.35015642629453964,
+            "native_trained_loss": 0.34434652727218396,
+            "native_minus_offline_loss": 1.3781823460234932e-08,
+            "relative_loss_change_percent": -1.659229585998967,
+            "exact_roundtrip_verified": true,
+            "encode_decode_prediction_traces_identical": true,
+            "probability_trace_sha256": "22cf292c65a2a9626e2b353f92412928cb4d0ad8e3c08c5e4f4c2f776fb9639b",
+            "encode_seconds": 24.109239042038098,
+            "decode_seconds": 24.39084254205227,
+            "ppmd_transport_archive_bytes": 15028
+          }
+        ],
+        "extra_weight_bytes_in_compressor_plus_archive": 30168,
+        "status": "component verification complete; full CMIX and Linux enwik9 score pending"
+      },
+      "full_ensemble_probe": {
+        "purpose": "Full CMIX ensemble on a small framed fixture, with a Mac development RSS cap.\n\nArchive differences here use the transformer in the real mixers. This remains\na fresh-context component experiment, never a full enwik9 or qualifying score.\n",
+        "hutter_improvement_proven": false,
+        "fixture_bytes": 65792,
+        "fixture_sha256": "babdaa2b8734b820314af5ee24d9ef319b4fabbdf78f701b4a4c9321633af714",
+        "binary_sha256": "18aa4eeeca3483c2c9f2d4c66b7830896e8838d3e431b4c25e4c3f668f6354da",
+        "results": [
+          {
+            "name": "baseline",
+            "weights_sha256": "82f85e263aec98f787997d39a78062322f3b8074a00c9b65535c71fe560adb89",
+            "weights_bytes": 2934692,
+            "archive_bytes": 6060,
+            "exact_roundtrip_verified": true,
+            "encode_decode_prediction_traces_identical": true,
+            "encode": {
+              "exit_code": 0,
+              "wall_seconds": 27.147010291,
+              "peak_rss_bytes": 1297874944,
+              "sampled_peak_rss_bytes": 1285586944,
+              "failure": null
+            },
+            "decode": {
+              "exit_code": 0,
+              "wall_seconds": 27.754915834000002,
+              "peak_rss_bytes": 1522663424,
+              "sampled_peak_rss_bytes": 1503297536,
+              "failure": null
+            }
+          },
+          {
+            "name": "candidate",
+            "weights_sha256": "68d3c9df0f0075c6ea79dd667773f81c9ca5b446c2b7d84678d064a39bad312a",
+            "weights_bytes": 2949776,
+            "archive_bytes": 6075,
+            "exact_roundtrip_verified": true,
+            "encode_decode_prediction_traces_identical": true,
+            "encode": {
+              "exit_code": 0,
+              "wall_seconds": 25.551804875000002,
+              "peak_rss_bytes": 1488977920,
+              "sampled_peak_rss_bytes": 1459011584,
+              "failure": null
+            },
+            "decode": {
+              "exit_code": 0,
+              "wall_seconds": 20.80988208299999,
+              "peak_rss_bytes": 3080601600,
+              "sampled_peak_rss_bytes": 3074998272,
+              "failure": null
+            }
+          }
+        ],
+        "status": "complete",
+        "archive_byte_change": 15,
+        "relative_archive_change_percent": 0.24752475247524774,
+        "extra_weights_in_two_artifacts": 30168
+      },
+      "weighted_confirmation_loss_change_percent": -0.9118762140083225,
+      "compressed_weight_bytes": 2949776
+    },
+    "v2": {
+      "trainable_parameters": 39360,
+      "epochs": 20,
+      "learning_rate": 0.04,
+      "training_wall_seconds": 76.35732804203872,
+      "slices": [
+        {
+          "name": "train-0",
+          "split": "train",
+          "targets": 258254,
+          "baseline_loss": 1.3498952648513356,
+          "equivalent_q7_loss": 1.3498952731309777,
+          "initial_trace_error": 8.279642083053318e-09,
+          "trained_loss": 1.3162408718564862,
+          "relative_loss_change_percent": -2.493111419170413
+        },
+        {
+          "name": "train-1",
+          "split": "train",
+          "targets": 258207,
+          "baseline_loss": 1.3863860649301125,
+          "equivalent_q7_loss": 1.3863861059711404,
+          "initial_trace_error": 4.104102790947195e-08,
+          "trained_loss": 1.3534238173786963,
+          "relative_loss_change_percent": -2.377566277188292
+        },
+        {
+          "name": "train-2",
+          "split": "train",
+          "targets": 258256,
+          "baseline_loss": 1.2531868139192315,
+          "equivalent_q7_loss": 1.2531868405291053,
+          "initial_trace_error": 2.6609873859939626e-08,
+          "trained_loss": 1.2232348088892218,
+          "relative_loss_change_percent": -2.3900670432636772
+        },
+        {
+          "name": "train-3",
+          "split": "train",
+          "targets": 258199,
+          "baseline_loss": 0.3917390746335944,
+          "equivalent_q7_loss": 0.39173907161928223,
+          "initial_trace_error": -3.014312188742707e-09,
+          "trained_loss": 0.37885029822440364,
+          "relative_loss_change_percent": -3.2901431702329065
+        },
+        {
+          "name": "confirm-0",
+          "split": "confirmation",
+          "targets": 61692,
+          "baseline_loss": 1.4150648816141438,
+          "equivalent_q7_loss": 1.4150649045148014,
+          "initial_trace_error": 2.290065759247284e-08,
+          "trained_loss": 1.4160311575103708,
+          "relative_loss_change_percent": 0.06828491815333848
+        },
+        {
+          "name": "confirm-1",
+          "split": "confirmation",
+          "targets": 61667,
+          "baseline_loss": 1.2009110000714045,
+          "equivalent_q7_loss": 1.2009110204884925,
+          "initial_trace_error": 2.041708802025255e-08,
+          "trained_loss": 1.1995707055830425,
+          "relative_loss_change_percent": -0.11160647943788682
+        },
+        {
+          "name": "confirm-2",
+          "split": "confirmation",
+          "targets": 61691,
+          "baseline_loss": 1.3540280232633135,
+          "equivalent_q7_loss": 1.3540280302663499,
+          "initial_trace_error": 7.003036373021132e-09,
+          "trained_loss": 1.352872998088038,
+          "relative_loss_change_percent": -0.0853029003411443
+        },
+        {
+          "name": "confirm-3",
+          "split": "confirmation",
+          "targets": 61678,
+          "baseline_loss": 0.5163969810480501,
+          "equivalent_q7_loss": 0.516396976933504,
+          "initial_trace_error": -4.1145461482372525e-09,
+          "trained_loss": 0.5091926158476594,
+          "relative_loss_change_percent": -1.3951214791707578
+        }
+      ],
+      "source_stream_sha256": "0ba4e4cff0375a4a21892562df7585fffa8baa4a9e44ac02e69ed9dea5e74d0d",
+      "baseline_weights_sha256": "82f85e263aec98f787997d39a78062322f3b8074a00c9b65535c71fe560adb89",
+      "feature_binary_sha256": "18aa4eeeca3483c2c9f2d4c66b7830896e8838d3e431b4c25e4c3f668f6354da",
+      "planned_slices": [
+        {
+          "name": "train-0",
+          "offset": 73303285,
+          "tokens": 262144,
+          "split": "train"
+        },
+        {
+          "name": "train-1",
+          "offset": 219913718,
+          "tokens": 262144,
+          "split": "train"
+        },
+        {
+          "name": "train-2",
+          "offset": 366535787,
+          "tokens": 262144,
+          "split": "train"
+        },
+        {
+          "name": "train-3",
+          "offset": 513151556,
+          "tokens": 262144,
+          "split": "train"
+        },
+        {
+          "name": "confirm-0",
+          "offset": 36653068,
+          "tokens": 65536,
+          "split": "confirmation"
+        },
+        {
+          "name": "confirm-1",
+          "offset": 183262858,
+          "tokens": 65536,
+          "split": "confirmation"
+        },
+        {
+          "name": "confirm-2",
+          "offset": 329874820,
+          "tokens": 65536,
+          "split": "confirmation"
+        },
+        {
+          "name": "confirm-3",
+          "offset": 476495954,
+          "tokens": 65536,
+          "split": "confirmation"
+        }
+      ],
+      "full_ensemble_probe": {
+        "purpose": "Full CMIX ensemble on a small framed fixture, with a Mac development RSS cap.\n\nArchive differences here use the transformer in the real mixers. This remains\na fresh-context component experiment, never a full enwik9 or qualifying score.\n",
+        "hutter_improvement_proven": false,
+        "fixture_bytes": 65792,
+        "fixture_sha256": "642eb1296f1e10e26089d68337c82f635d4be5c1c36c2dcf2742327628886796",
+        "development_rss_limit_bytes": 4000000000,
+        "run_timeout_seconds": 180,
+        "binary_sha256": "18aa4eeeca3483c2c9f2d4c66b7830896e8838d3e431b4c25e4c3f668f6354da",
+        "results": [
+          {
+            "name": "baseline",
+            "weights_sha256": "82f85e263aec98f787997d39a78062322f3b8074a00c9b65535c71fe560adb89",
+            "weights_bytes": 2934692,
+            "archive_bytes": 17072,
+            "exact_roundtrip_verified": true,
+            "encode_decode_prediction_traces_identical": true,
+            "encode": {
+              "exit_code": 0,
+              "wall_seconds": 34.152623667,
+              "peak_rss_bytes": 1971011584,
+              "sampled_peak_rss_bytes": 1941798912,
+              "failure": null
+            },
+            "decode": {
+              "exit_code": 0,
+              "wall_seconds": 37.435164125,
+              "peak_rss_bytes": 2117713920,
+              "sampled_peak_rss_bytes": 2064678912,
+              "failure": null
+            }
+          },
+          {
+            "name": "candidate",
+            "weights_sha256": "414cbc484e210125a7022dc4e33753030de570e19b5ca734c527ab4c936b09b5",
+            "weights_bytes": 2949972,
+            "archive_bytes": 17182,
+            "exact_roundtrip_verified": true,
+            "encode_decode_prediction_traces_identical": true,
+            "encode": {
+              "exit_code": 0,
+              "wall_seconds": 35.124588125,
+              "peak_rss_bytes": 1895874560,
+              "sampled_peak_rss_bytes": 1801912320,
+              "failure": null
+            },
+            "decode": {
+              "exit_code": 0,
+              "wall_seconds": 32.707876291000005,
+              "peak_rss_bytes": 2270429184,
+              "sampled_peak_rss_bytes": 2250948608,
+              "failure": null
+            }
+          }
+        ],
+        "status": "complete",
+        "archive_byte_change": 110,
+        "relative_archive_change_percent": 0.6443298969072142,
+        "extra_weights_in_two_artifacts": 30560
+      },
+      "weighted_confirmation_loss_change_percent": -0.19464221921392522,
+      "compressed_weight_bytes": 2949972,
+      "native_verification": {
+        "purpose": "Independent native decoding and trace checks for a trained output head.",
+        "hutter_improvement_proven": false,
+        "weights_bytes": 2949972,
+        "weights_sha256": "414cbc484e210125a7022dc4e33753030de570e19b5ca734c527ab4c936b09b5",
+        "baseline_weights_bytes": 2934692,
+        "confirmation": [
+          {
+            "name": "confirm-0",
+            "target_tokens": 61692,
+            "baseline_loss": 1.4150648816141438,
+            "native_trained_loss": 1.416031237716546,
+            "native_minus_offline_loss": 8.020617525694718e-08,
+            "relative_loss_change_percent": 0.06829058617439099,
+            "exact_roundtrip_verified": true,
+            "encode_decode_prediction_traces_identical": true,
+            "probability_trace_sha256": "17b146d8894002d7a81c49a97b4e1f075982135148c78ad8cb1ffd5eff8df8b6",
+            "encode_seconds": 19.06913183396682,
+            "decode_seconds": 18.308855583076365,
+            "ppmd_transport_archive_bytes": 29120
+          },
+          {
+            "name": "confirm-1",
+            "target_tokens": 61667,
+            "baseline_loss": 1.2009110000714045,
+            "native_trained_loss": 1.19957073241006,
+            "native_minus_offline_loss": 2.682701749634475e-08,
+            "relative_loss_change_percent": -0.11160424554899073,
+            "exact_roundtrip_verified": true,
+            "encode_decode_prediction_traces_identical": true,
+            "probability_trace_sha256": "641eb23a46a8d3a384e07e99d11a8eb5e30bbfc0b9f7fce587b73e19ad4c4766",
+            "encode_seconds": 18.049410125007853,
+            "decode_seconds": 18.6217653749045,
+            "ppmd_transport_archive_bytes": 26634
+          },
+          {
+            "name": "confirm-2",
+            "target_tokens": 61691,
+            "baseline_loss": 1.3540280232633135,
+            "native_trained_loss": 1.3528730741001944,
+            "native_minus_offline_loss": 7.601215634700509e-08,
+            "relative_loss_change_percent": -0.08529728656099245,
+            "exact_roundtrip_verified": true,
+            "encode_decode_prediction_traces_identical": true,
+            "probability_trace_sha256": "7190d7512d84de798fe5df234d5d2b9f22e30b3d20ca588a431f92cbfecaabb1",
+            "encode_seconds": 18.634750333963893,
+            "decode_seconds": 18.679927250021137,
+            "ppmd_transport_archive_bytes": 28161
+          },
+          {
+            "name": "confirm-3",
+            "target_tokens": 61678,
+            "baseline_loss": 0.5163969810480501,
+            "native_trained_loss": 0.5091926622226303,
+            "native_minus_offline_loss": 4.6374970863460874e-08,
+            "relative_loss_change_percent": -1.3951124986823826,
+            "exact_roundtrip_verified": true,
+            "encode_decode_prediction_traces_identical": true,
+            "probability_trace_sha256": "41df927798c598cbff994fee8934a448c557129922d4a1178e38261390a64f3b",
+            "encode_seconds": 17.41033762495499,
+            "decode_seconds": 16.90484104200732,
+            "ppmd_transport_archive_bytes": 14897
+          }
+        ],
+        "extra_weight_bytes_in_compressor_plus_archive": 30560,
+        "status": "component verification complete; full CMIX and Linux enwik9 score pending"
+      }
+    },
+    "decision": "Not promoted: first full-ensemble slice grew by 15 bytes; broader fixed-head losses were uneven and do not demonstrate the target."
+  },
+  "checks": {
+    "wide_kernel_scalar_oracle_and_q4_equivalence": "passed",
+    "wide_kernel_address_undefined_sanitizers": "passed",
+    "adapter_address_undefined_sanitizers": "passed",
+    "optimized_entity_window_signed_overflow_sanitizer": "passed",
+    "x86_macos_compile_and_link": "passed; not a native Linux run",
+    "native_linux_validation": "not run",
+    "cxx_mixed_precision_weight_container": "passed: 434 tensors and 39,588,806 payload bytes bit-identical"
+  },
+  "online_full_head_screen": {
+    "purpose": "Approximate causal full-output adaptation on cached backbone rows.\n\nThis screening tool never exports a runtime model or claims a codec score.\nUpdates occur only after each complete 32-target batch has been predicted.\n",
+    "hutter_improvement_proven": false,
+    "runtime_implemented": false,
+    "results": [
+      {
+        "learning_rate": 0.0001,
+        "slice": "confirm-0",
+        "targets": 61692,
+        "baseline_loss": 1.4150648816141438,
+        "approximate_online_loss": 1.4163033375343956,
+        "relative_loss_change_percent": 0.08751937358795203,
+        "elapsed_seconds": 1.6341200830647722
+      },
+      {
+        "learning_rate": 0.0001,
+        "slice": "confirm-1",
+        "targets": 61667,
+        "baseline_loss": 1.2009110000714045,
+        "approximate_online_loss": 1.202297447337192,
+        "relative_loss_change_percent": 0.11544962663385672,
+        "elapsed_seconds": 2.6323811250040308
+      },
+      {
+        "learning_rate": 0.0001,
+        "slice": "confirm-2",
+        "targets": 61691,
+        "baseline_loss": 1.3540280232633135,
+        "approximate_online_loss": 1.3549540847480959,
+        "relative_loss_change_percent": 0.06839308115280662,
+        "elapsed_seconds": 3.5905653750523925
+      },
+      {
+        "learning_rate": 0.0001,
+        "slice": "confirm-3",
+        "targets": 61678,
+        "baseline_loss": 0.5163969810480501,
+        "approximate_online_loss": 0.5169758932163058,
+        "relative_loss_change_percent": 0.11210603266516017,
+        "elapsed_seconds": 4.534823166090064
+      },
+      {
+        "learning_rate": 0.0003,
+        "slice": "confirm-0",
+        "targets": 61692,
+        "baseline_loss": 1.4150648816141438,
+        "approximate_online_loss": 1.4251140426188171,
+        "relative_loss_change_percent": 0.7101554942986477,
+        "elapsed_seconds": 5.490982333081774
+      },
+      {
+        "learning_rate": 0.0003,
+        "slice": "confirm-1",
+        "targets": 61667,
+        "baseline_loss": 1.2009110000714045,
+        "approximate_online_loss": 1.2100986663944846,
+        "relative_loss_change_percent": 0.7650580536387563,
+        "elapsed_seconds": 6.5793506250483915
+      },
+      {
+        "learning_rate": 0.0003,
+        "slice": "confirm-2",
+        "targets": 61691,
+        "baseline_loss": 1.3540280232633135,
+        "approximate_online_loss": 1.3626514563679137,
+        "relative_loss_change_percent": 0.6368725725348856,
+        "elapsed_seconds": 7.7076291660778224
+      },
+      {
+        "learning_rate": 0.0003,
+        "slice": "confirm-3",
+        "targets": 61678,
+        "baseline_loss": 0.5163969810480501,
+        "approximate_online_loss": 0.5209709179786016,
+        "relative_loss_change_percent": 0.8857404474496677,
+        "elapsed_seconds": 8.667936291079968
+      },
+      {
+        "learning_rate": 0.001,
+        "slice": "confirm-0",
+        "targets": 61692,
+        "baseline_loss": 1.4150648816141438,
+        "approximate_online_loss": 1.4647151424426796,
+        "relative_loss_change_percent": 3.5086914722878726,
+        "elapsed_seconds": 9.659924125066027
+      },
+      {
+        "learning_rate": 0.001,
+        "slice": "confirm-1",
+        "targets": 61667,
+        "baseline_loss": 1.2009110000714045,
+        "approximate_online_loss": 1.2458597338645585,
+        "relative_loss_change_percent": 3.7428863413260016,
+        "elapsed_seconds": 10.623487625038251
+      },
+      {
+        "learning_rate": 0.001,
+        "slice": "confirm-2",
+        "targets": 61691,
+        "baseline_loss": 1.3540280232633135,
+        "approximate_online_loss": 1.399765039231765,
+        "relative_loss_change_percent": 3.377848551333651,
+        "elapsed_seconds": 11.588231583009474
+      },
+      {
+        "learning_rate": 0.001,
+        "slice": "confirm-3",
+        "targets": 61678,
+        "baseline_loss": 0.5163969810480501,
+        "approximate_online_loss": 0.5420239959725378,
+        "relative_loss_change_percent": 4.962657773962298,
+        "elapsed_seconds": 12.473989458056167
+      }
+    ]
+  },
+  "development_environment": {
+    "python": "3.12.13",
+    "torch": "2.8.0",
+    "numpy": "2.2.6",
+    "offline_training_device": "Apple M4 MPS",
+    "codec_device": "CPU only"
+  }
+}

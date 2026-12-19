@@ -115,8 +115,10 @@ size_t qdense_bytes(int d_out, int d_in);
 // Build a dense arena into dst (64B-aligned, qdense_bytes + QMAT_TAIL_SLACK
 // mapped). qw is row-major [d_out][d_in] in [-7,7]; fold[d_out] the folded
 // fp32 row scales. biased_input selects the corr convention (see above).
+// Only the final head may pass max_abs_weight=63, and must then be consumed
+// by qgemv_f32_wide192. All original kernels still require weights in [-7,7].
 QDense qdense_build(uint8_t* dst, const int8_t* qw, const float* fold,
-                    int d_out, int d_in, bool biased_input);
+                    int d_out, int d_in, bool biased_input, int max_abs_weight = 7);
 
 // ---------------- sparse column-major descriptor ----------------
 struct QSparse {

@@ -8,6 +8,11 @@ set -euo pipefail
 SEED="923"
 UPDATE_LIMIT="3000"
 
+# An experimental blob is embedded and charged in both final artifacts.
+# It is never a shared runtime file. The default pretrained blob is untouched.
+TF_WEIGHTS=$(realpath "${TF_WEIGHTS:-models/6m-q4-fp32.tfwc2}")
+test -f "$TF_WEIGHTS"
+
 # The decompressor verifies the dictionary it recovers from the archive against
 # the size and hash hard-coded in src/readalike_prepr/self_extract.h. Keep the
 # two in sync: if the dictionary is ever replaced, that check has to be updated
@@ -112,7 +117,7 @@ pushd $DIR
 # the transformer weights are already losslessly compressed (FX2TFWC2, made by
 # pysrc/weights_compress.py from the export of models/6m-q4-fp32.tch) and are
 # loaded directly in that format, so they are appended as-is
-cp $ROOT/models/6m-q4-fp32.tfwc2 ./comp_tfweights
+cp "$TF_WEIGHTS" ./comp_tfweights
 # creating a header with size of the above files
 ./cmix_orig -h $(wc -c ./comp_dict | awk '{print $1}') $(wc -c ./comp_order | awk '{print $1}') 0 $(wc -c ./comp_tfweights | awk '{print $1}')
 

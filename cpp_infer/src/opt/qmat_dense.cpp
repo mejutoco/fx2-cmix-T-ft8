@@ -289,6 +289,33 @@ inline void dispatch_packed(const QPacked& m, const int8_t* act, int32_t corr7,
 // ---------------------------------------------------------------------------
 // public kernels
 // ---------------------------------------------------------------------------
+// Only the final 205x192 head may use weights in [-63,63]. A pair of
+// unsigned activation products fits int16 (2*255*63=32130); widening EVERY
+// chunk prevents the original six-chunk int16 accumulation from wrapping.
+void qgemv_f32_wide192(const QDense& m, const uint8_t* act, float* out) {
+  if (m.d_in != 192 || m.group_rows != 8) die("wide head requires d_in 192");
+  const __m256i ones = _mm256_set1_epi16(1);
+  const size_t gb = 64 + 6 * 256;
+  for (int g = 0; g < m.ngroups; ++g) {
+    const uint8_t* gp = m.arena + g * gb;
+    const auto* weights = reinterpret_cast<const __m256i*>(gp + 64);
+    const auto* correction = reinterpret_cast<const int32_t*>(gp);
+    const auto* scale = reinterpret_cast<const float*>(gp + 32);
+    for (int row = 0; row < 8; ++row) {
+      __m256i sum = _mm256_setzero_si256();
+      for (int chunk = 0; chunk < 6; ++chunk) {
+        __m256i a = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(act + chunk * 32));
+        __m256i pair = _mm256_maddubs_epi16(a, weights[chunk * 8 + row]);
+        sum = _mm256_add_epi32(sum, _mm256_madd_epi16(pair, ones));
+      }
+      __m128i h = _mm_add_epi32(_mm256_castsi256_si128(sum), _mm256_extracti128_si256(sum, 1));
+      h = _mm_hadd_epi32(h, h); h = _mm_hadd_epi32(h, h);
+      int32_t dot = _mm_cvtsi128_si32(h) - correction[row];
+      out[g * 8 + row] = static_cast<float>(dot) * scale[row];
+    }
+  }
+}
+
 void qgemv_f32(const QDense& m, const uint8_t* act, float* out) {
   EpiF32 e{out};
   dispatch<PFN_DEFAULT>(m, act, e);
@@ -422,7 +449,8 @@ size_t qdense_bytes(int d_out, int d_in) {
 }
 
 QDense qdense_build(uint8_t* dst, const int8_t* qw, const float* fold,
-                    int d_out, int d_in, bool biased_input) {
+                    int d_out, int d_in, bool biased_input, int max_abs_weight) {
+  if (max_abs_weight != 7 && max_abs_weight != 63) die("unsupported weight bound");
   if (reinterpret_cast<uintptr_t>(dst) & 63) die("arena not 64B-aligned");
   QDense m;
   m.arena = dst;
@@ -458,7 +486,7 @@ QDense qdense_build(uint8_t* dst, const int8_t* qw, const float* fold,
           int8_t v = 0;
           if (row < d_out && col < d_in) {
             v = qw[static_cast<size_t>(row) * d_in + col];
-            if (v < -7 || v > 7) die("weight out of [-7,7]");
+            if (v < -max_abs_weight || v > max_abs_weight) die("dense weight out of range");
           }
           *w++ = v;
         }

@@ -17,7 +17,7 @@ static const int kNumObiasGates =
 #include <cstdlib>
 #include <cstring>
 #include <cstdarg>
-#ifdef __F16C__
+#if defined(__F16C__) || defined(FX2T_ARM_DEVELOPMENT)
 #include <immintrin.h>
 
 #endif
@@ -94,7 +94,7 @@ float HalfToFloat(uint16_t h) {
 
 void FloatsToHalves(const float* src, uint16_t* dst, size_t n) {
   size_t i = 0;
-#ifdef __F16C__
+#if defined(__F16C__) || defined(FX2T_ARM_DEVELOPMENT)
   for (; i + 8 <= n; i += 8) {
     _mm_storeu_si128(reinterpret_cast<__m128i*>(dst + i),
         _mm256_cvtps_ph(_mm256_loadu_ps(src + i), _MM_FROUND_TO_NEAREST_INT));
@@ -105,7 +105,7 @@ void FloatsToHalves(const float* src, uint16_t* dst, size_t n) {
 
 void HalvesToFloats(const uint16_t* src, float* dst, size_t n) {
   size_t i = 0;
-#ifdef __F16C__
+#if defined(__F16C__) || defined(FX2T_ARM_DEVELOPMENT)
   for (; i + 8 <= n; i += 8) {
     _mm256_storeu_ps(dst + i, _mm256_cvtph_ps(
         _mm_loadu_si128(reinterpret_cast<const __m128i*>(src + i))));
@@ -249,6 +249,11 @@ Predictor::Predictor(const std::vector<bool>& vocab,
     obias_sum_.assign(kNumObiasGates, 0.0);
 #endif
     print_transformer_loss_ = true;
+    if (!options.save_transformer_features.empty()) {
+      transformer_features_writer_.reset(new std::ofstream(
+          options.save_transformer_features, std::ios::binary | std::ios::trunc));
+      if (!*transformer_features_writer_) Fail("cannot open transformer features");
+    }
     if (!options.save_transformer_probs.empty()) {
       transformer_probs_writer_.reset(
           new HalfFileWriter(options.save_transformer_probs));
@@ -584,6 +589,9 @@ void Predictor::TransformerByteUpdate() {
     Fail("transformer: byte 0x%02x is not in the vocabulary",
         manager_.bit_context_);
   }
+#ifdef FX2T_ONLINE_ADAPTER
+  online_adapter_.Observe(token);
+#endif
   memmove(separator_window_, separator_window_ + 1,
       sizeof(separator_window_) - 1);
   separator_window_[sizeof(separator_window_) - 1] = (unsigned char)token;
@@ -594,6 +602,9 @@ void Predictor::TransformerByteUpdate() {
           == 0 ||
       article_tokens_ >= kMaxArticleTokens;
   if (last_of_piece) {
+#ifdef FX2T_ONLINE_ADAPTER
+    online_adapter_.ClearPendingPrediction();
+#endif
     // The next token starts a fresh context; its distribution is the ppmd's.
     HalvesToFloats(half_scratch_.data(), probs_scratch_.data(), vocab_size_);
     article_tokens_ = 0;
@@ -601,9 +612,19 @@ void Predictor::TransformerByteUpdate() {
     if (article_tokens_ == 1) transformer_->begin_article();
     transformer_->step((uint8_t)token, half_scratch_.data(),
         transformer_probs_.data());
+#ifdef FX2T_ONLINE_ADAPTER
+    online_adapter_.Apply(transformer_->last_hidden(), transformer_probs_.data());
+#endif
     FloatsToHalves(transformer_probs_.data(), half_scratch_.data(),
         vocab_size_);
     HalvesToFloats(half_scratch_.data(), probs_scratch_.data(), vocab_size_);
+  }
+  if (transformer_features_writer_) {
+    unsigned char record[193] = {};
+    record[0] = !last_of_piece;
+    if (!last_of_piece) std::memcpy(record + 1, transformer_->last_quantized_hidden(), 192);
+    transformer_features_writer_->write(reinterpret_cast<const char*>(record), sizeof(record));
+    if (!*transformer_features_writer_) Fail("cannot write transformer features");
   }
   if (transformer_probs_writer_) {
     transformer_probs_writer_->WriteHalves(half_scratch_.data(), vocab_size_);

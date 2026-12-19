@@ -65,7 +65,11 @@ LFLAGS := -m64 -Wl,--gc-sections -std=c++17
 CPPFLAGS_TRANSFORMER := -m64 -O3 -std=c++17 -Wall -Wextra -fno-math-errno -fdata-sections -ffunction-sections
 CPPFLAGS_TRANSFORMER += $(ARCHFLAGS)
 
-TRANSFORMER_OBJS := tf_weights_io.o tf_weights_io_compressed.o tf_qmat_dense.o tf_qmat_sparse.o tf_attn.o tf_kda.o tf_glue.o tf_arena_build.o tf_model_opt.o
+TRANSFORMER_OBJS := tf_weights_io.o tf_weights_io_compressed.o tf_qmat_dense.o tf_qmat_sparse.o tf_attn.o tf_kda.o tf_glue.o tf_arena_build.o tf_model_opt.o tf_online_adapter.o
+
+# Keep adapter arithmetic outside the fast-math/PGO/LTO compilation group.
+tf_online_adapter.o: src/models/online-adapter.cpp src/models/online-adapter.h
+	$(CC) $(CPPFLAGS_TRANSFORMER) -ffp-contract=off -c $< -o $@
 
 tf_weights_io.o: cpp_infer/src/weights_io.cpp cpp_infer/src/weights_io.h
 	$(CC) $(CPPFLAGS_TRANSFORMER) -c cpp_infer/src/weights_io.cpp -o $@

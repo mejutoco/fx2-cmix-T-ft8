@@ -30,6 +30,9 @@
 
 #include <cmath>
 #include <cstring>
+#if defined(__aarch64__) || defined(__arm64__)
+#include <chrono>
+#endif
 
 #include "kda_math.h"  // includes vec_math.h (canonical exp/silu/sigmoid/softplus)
 
@@ -39,9 +42,13 @@ namespace opt {
 namespace {
 
 inline uint64_t rdt() {
+#if defined(__aarch64__) || defined(__arm64__)
+  return std::chrono::steady_clock::now().time_since_epoch().count();
+#else
   unsigned lo, hi;
   asm volatile("lfence\n\trdtsc" : "=a"(lo), "=d"(hi)::"memory");
   return (static_cast<uint64_t>(hi) << 32) | lo;
+#endif
 }
 
 KdaSweep g_sweep = KdaSweep::ONEFIVE;

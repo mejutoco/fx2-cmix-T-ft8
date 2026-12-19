@@ -293,6 +293,15 @@ inline void pv_row(const float* vrow, __m256 ve, __m256* acc) {
 
 __attribute__((noinline)) void pv_dense_i8(const int8_t* v, const float* eb,
                                            int n, float rfac, float* out64) {
+#if defined(__aarch64__) || defined(__arm64__)
+  // Local development only. Preserve row order and fused accumulation; the
+  // Linux x86 submission continues to use the original AVX2 assembly below.
+  float acc[64] = {};
+  for (int j = 0; j < n; ++j)
+    for (int k = 0; k < 64; ++k)
+      acc[k] = std::fma(eb[j], static_cast<float>(v[j * 64 + k]), acc[k]);
+  for (int k = 0; k < 64; ++k) out64[k] = acc[k] * rfac;
+#else
   int n2 = n >> 1;
   const int odd = n & 1;
   asm volatile(
@@ -345,6 +354,7 @@ __attribute__((noinline)) void pv_dense_i8(const int8_t* v, const float* eb,
       : [rf] "x"(rfac), [out] "r"(out64), [odd] "r"(odd)
       : "ymm0", "ymm1", "ymm2", "ymm3", "ymm4", "ymm5", "ymm6", "ymm7",
         "ymm8", "ymm9", "ymm10", "ymm11", "ymm12", "ymm13", "cc", "memory");
+#endif
 }
 
 // dense fp32-mirror sweep (measurement variant)

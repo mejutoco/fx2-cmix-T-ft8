@@ -6,6 +6,9 @@
 #include "mixer/mixer.h"
 #include "mixer/byte-mixer.h"
 #include "mixer/sse.h"
+#ifdef FX2T_ONLINE_ADAPTER
+#include "models/online-adapter.h"
+#endif
 #include "models/model.h"
 #include "models/byte-model.h"
 #include "context-manager.h"
@@ -38,6 +41,7 @@
 #include <string>
 #include <cstdint>
 #include <cstdio>
+#include <fstream>
 
 // Prints an error message to stderr and exits with a nonzero status.
 [[noreturn]] void Fail(const char* fmt, ...);
@@ -81,6 +85,8 @@ struct PredictorOptions {
   // article-start tokens the transformer cannot predict) is appended to
   // this file, in the format of save_ppmd_probs.
   std::string save_transformer_probs;
+  // Offline training records: valid byte followed by 192 biased-u8 features.
+  std::string save_transformer_features;
 };
 
 // Buffered writer converting floats to float16 (IEEE half precision).
@@ -166,6 +172,7 @@ class Predictor {
   std::vector<float> probs_scratch_;
   std::unique_ptr<HalfFileWriter> ppmd_probs_writer_;
   std::unique_ptr<HalfFileWriter> transformer_probs_writer_;
+  std::unique_ptr<std::ofstream> transformer_features_writer_;
   std::unique_ptr<HalfFileReader> transformer_probs_reader_;
   bool print_transformer_loss_ = false;
   unsigned long long num_input_bytes_ = 0;
@@ -175,6 +182,13 @@ class Predictor {
   // Pretrained transformer replacing the lstm (see
   // PredictorOptions::transformer_weights).
   std::unique_ptr<fx2::opt::TransformerOpt> transformer_;
+#ifdef FX2T_ONLINE_ADAPTER
+#ifdef FX2T_SAFE_MIX
+  OnlineAdapter online_adapter_{true};
+#else
+  OnlineAdapter online_adapter_;
+#endif
+#endif
   int byte_to_index_[256];
   std::vector<uint16_t> half_scratch_;   // float16-rounded distributions
   std::vector<float> transformer_probs_; // the transformer's output row

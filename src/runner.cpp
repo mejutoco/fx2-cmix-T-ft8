@@ -87,6 +87,9 @@ int Help() {
   printf("                                      --save-ppmd-probs; requires a mode that runs\n");
   printf("                                      the transformer: -e, argument-less enwik9\n");
   printf("                                      decompression, or -c/-n with --transformer\n");
+  printf("    --save-transformer-features <file> offline training: one valid byte plus\n");
+  printf("                                      192 biased-u8 output-head inputs per byte;\n");
+  printf("                                      same modes as --save-transformer-probs\n");
   printf("    --transformer <weights>           (testing; -c, -n and -d only) replace the\n");
   printf("                                      lstm with the pretrained transformer, as -e\n");
   printf("                                      and argument-less decompression do with the\n");
@@ -111,6 +114,7 @@ struct ExtractionOptions {
   // Testing option: dump of the distributions passed downstream in place of
   // the lstm's output (see PredictorOptions::save_transformer_probs).
   std::string save_transformer_probs;
+  std::string save_transformer_features;
   bool AnySet() const {
     return ppmd_only || transformer_only || bytes_only ||
         !save_ppmd_bytes.empty() ||
@@ -185,6 +189,9 @@ ExtractionOptions ParseExtractionOptions(int* argc, char** argv) {
     else if (arg == "--save-transformer-probs") {
       value = &options.save_transformer_probs;
     }
+    else if (arg == "--save-transformer-features") {
+      value = &options.save_transformer_features;
+    }
     else UsageError("unknown option '%s'", arg.c_str());
     if (!value->empty()) UsageError("duplicate %s", arg.c_str());
     if (i + 1 >= *argc || argv[i + 1][0] == '\0') {
@@ -224,9 +231,9 @@ void ValidateExtractionOptions(const ExtractionOptions& options, char mode) {
     }
   }
   bool transformer_runs = mode == 'e' || enwik9_decompression ||
-      (!options.transformer.empty() && (mode == 'c' || mode == 'n'));
-  if (!options.save_transformer_probs.empty()) {
-    if (!transformer_runs) {
+      (!options.transformer.empty() && (mode == 'c' || mode == 'n' || mode == 'd'));
+  if (!options.save_transformer_probs.empty() || !options.save_transformer_features.empty()) {
+    if (!transformer_runs || options.ppmd_only || options.bytes_only) {
       UsageError("--save-transformer-probs requires a mode that runs the "
           "transformer: -e, argument-less enwik9 decompression, or -c/-n with "
           "--transformer");
@@ -238,7 +245,14 @@ void ValidateExtractionOptions(const ExtractionOptions& options, char mode) {
     }
   }
   if (!options.AnySet()) return;
-  if (mode != 'c' && mode != 'n' && mode != 'e' && !enwik9_decompression) {
+  const bool model_test_decode = mode == 'd' &&
+      (options.ppmd_only || options.transformer_only);
+  if (model_test_decode && (options.bytes_only || !options.save_ppmd_bytes.empty() ||
+      !options.save_article_boundaries.empty() || !options.save_ppmd_probs.empty() ||
+      !options.load_transformer_probs.empty())) {
+    UsageError("model-only -d tests cannot use compression-only extraction flags");
+  }
+  if (mode != 'c' && mode != 'n' && mode != 'e' && !enwik9_decompression && !model_test_decode) {
     UsageError("--ppmd-only, --transformer-only, --bytes-only, "
         "--save-ppmd-bytes, "
         "--save-article-boundaries, --save-ppmd-probs and "
@@ -868,6 +882,7 @@ bool RunCompression(bool enable_preprocess, const std::string& input_path,
   predictor_options.num_input_bytes = temp_bytes;
   predictor_options.transformer_weights = transformer_weights;
   predictor_options.save_transformer_probs = extraction.save_transformer_probs;
+  predictor_options.save_transformer_features = extraction.save_transformer_features;
   Predictor p(vocab, predictor_options);
   if (enable_preprocess && !extraction.ppmd_only && !extraction.transformer_only) {
     // Pretraining only affects the models --ppmd-only and --transformer-only
@@ -936,6 +951,7 @@ bool RunDecompression(const std::string& input_path,
   predictor_options.save_ppmd_probs = extraction.save_ppmd_probs;
   predictor_options.load_transformer_probs = extraction.load_transformer_probs;
   predictor_options.save_transformer_probs = extraction.save_transformer_probs;
+  predictor_options.save_transformer_features = extraction.save_transformer_features;
   Predictor p(vocab, predictor_options);
   if (dictionary_used && !extraction.ppmd_only && !extraction.transformer_only) {
     // Mirrors RunCompression: pretraining only affects the models --ppmd-only

@@ -43,6 +43,10 @@ struct TransformerOpt {
 
   // the 205 post-softcap logits of the last step (valid until the next step)
   const float* last_logits() const;
+  // Final normalized hidden features for an optional causal residual head.
+  const float* last_hidden() const;
+  // 192 biased-u8 inputs of the last output projection, for offline training.
+  const uint8_t* last_quantized_hidden() const;
 
   AttnKind attn_kind() const;
 

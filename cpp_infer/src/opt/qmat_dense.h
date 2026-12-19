@@ -14,6 +14,9 @@ namespace fx2 {
 namespace opt {
 
 // (a) out[r] = float(dot[r]) * scale[r]      for r in [0, rows_padded)
+// Requires a dense arena built with max_abs_weight=63.
+void qgemv_f32_wide192(const QDense& m, const uint8_t* act, float* out);
+
 void qgemv_f32(const QDense& m, const uint8_t* act, float* out);
 
 // (b) out[r] = out[r] + float(dot[r]) * scale[r]

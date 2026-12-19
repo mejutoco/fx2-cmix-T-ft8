@@ -82,6 +82,7 @@ struct OptModel {
   KimiArenas kimi[9];
   VanArenas van[3];
   MlpArenas mlp[NL];
+  bool unembed_wide = false;
   QSite unembed;         // 205x192 (rows_padded 208), biased
 
   int layer2kimi[NL] = {};

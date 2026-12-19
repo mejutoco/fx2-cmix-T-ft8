@@ -30,7 +30,9 @@ void HugeBuf::alloc(size_t n) {
   void* m = ::mmap(nullptr, bytes, PROT_READ | PROT_WRITE,
                    MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
   if (m == MAP_FAILED) die("mmap failed");
+#ifdef MADV_HUGEPAGE
   ::madvise(m, bytes, MADV_HUGEPAGE);
+#endif
   std::memset(m, 0, bytes);  // touch every page
   p = static_cast<uint8_t*>(m);
 }
@@ -73,7 +75,7 @@ void OptModel::load(const char* weights_path) {
 
   // dense arena site in stream order
   auto qsite = [&](const std::string& prefix, int d_out, int d_in,
-                   bool biased) -> QSite {
+                   bool biased, int bound = 7) -> QSite {
     const WTensor& wq =
         wf.get(prefix + ".weight.q", DT_I8,
                {static_cast<uint32_t>(d_out), static_cast<uint32_t>(d_in)});
@@ -88,7 +90,7 @@ void OptModel::load(const char* weights_path) {
     for (int o = 0; o < d_out; o++)
       fold[o] = s.s_act * bf16_to_f32(ws.bf16_bits()[o]);
     uint8_t* dst = take(qdense_bytes(d_out, d_in));
-    s.m = qdense_build(dst, wq.i8(), fold.data(), d_out, d_in, biased);
+    s.m = qdense_build(dst, wq.i8(), fold.data(), d_out, d_in, biased, bound);
     return s;
   };
 
@@ -201,7 +203,11 @@ void OptModel::load(const char* weights_path) {
   }
   if (ki != 9 || vi != 3) die("layer pattern mismatch");
 
-  unembed = qsite("unembedding", V, D, true);
+  const auto& head = wf.get("unembedding.weight.q", DT_I8, {V, D});
+  unembed_wide = false;
+  for (int i = 0; i < V * D; ++i)
+    if (head.i8()[i] < -7 || head.i8()[i] > 7) unembed_wide = true;
+  unembed = qsite("unembedding", V, D, true, unembed_wide ? 63 : 7);
   stream_bytes = round64(off);
 
   // ---- non-stream data: tail slack gap, then the normed embedding table ----

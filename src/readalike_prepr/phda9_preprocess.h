@@ -234,9 +234,11 @@ void hent(char *in,char *out){
       )    *out++=3; }  else  // sup2, escape if char present
       if (k==0x746F7571 && *(in+4)==';')  *out++='"', in+=5;  else//'touq'
       {
-        k = k*256 + ' ';
-        if (k==0x3B746C20) *out++='<', in+=3;  else//';tl '
-        if (k==0x3B746720) *out++='>', in+=3;//';tg '
+        // Intentional modulo-2^32 byte shift. Signed overflow allowed newer
+        // optimizers to delete these matches and change the vocabulary.
+        const U32 shifted = U32(k) * 256u + U32(' ');
+        if (shifted==0x3B746C20u) *out++='<', in+=3;  else//';tl '
+        if (shifted==0x3B746720u) *out++='>', in+=3;//';tg '
       }
     }
   }
@@ -266,9 +268,9 @@ void hent2(char *in,char *out){
         
         //if (k==0x756E696D  && *(in+4)=='s'&& *(in+5)==';' ) { *out++=0xe2,*out++=0x88,*out++=0x92, in+=6;  }  else//'minus'
         {
-        k = k*256 + ' ';
-        if (k==0x3B746C20)  *out++='<', in+=3;  else//';tl '
-        if (k==0x3B746720)  *out++='>', in+=3;//';tg '
+        const U32 shifted = U32(k) * 256u + U32(' ');
+        if (shifted==0x3B746C20u)  *out++='<', in+=3;  else//';tl '
+        if (shifted==0x3B746720u)  *out++='>', in+=3;//';tg '
         }
     }
   }

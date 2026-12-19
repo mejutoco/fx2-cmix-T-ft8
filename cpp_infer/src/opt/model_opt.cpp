@@ -535,7 +535,8 @@ struct TransformerOptImpl {
     }
     {
       PSCOPE(PS_MM_UNEMB);
-      qgemv_f32(M.unembed.m, q5, logits);  // rows_padded 208
+      if (M.unembed_wide) qgemv_f32_wide192(M.unembed.m, q5, logits);
+      else qgemv_f32(M.unembed.m, q5, logits);  // rows_padded 208
     }
     {
       PSCOPE(PS_EL_HEAD);
@@ -569,6 +570,8 @@ void TransformerOpt::step(uint8_t token, const float* prior205,
 }
 
 const float* TransformerOpt::last_logits() const { return impl->logits; }
+const float* TransformerOpt::last_hidden() const { return impl->xn; }
+const uint8_t* TransformerOpt::last_quantized_hidden() const { return impl->q5; }
 
 AttnKind TransformerOpt::attn_kind() const { return impl->kind; }
 
