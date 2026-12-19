@@ -581,5 +581,135 @@
     "numpy": "2.2.6",
     "offline_training_device": "Apple M4 MPS",
     "codec_device": "CPU only"
+  },
+  "online_adapter_full_ensemble": {
+    "online": {
+      "purpose": "Full CMIX ensemble on a small framed fixture, with a Mac development RSS cap.\n\nArchive differences here use the transformer in the real mixers. This remains\na fresh-context component experiment, never a full enwik9 or qualifying score.\n",
+      "hutter_improvement_proven": false,
+      "fixture_bytes": 65792,
+      "fixture_sha256": "babdaa2b8734b820314af5ee24d9ef319b4fabbdf78f701b4a4c9321633af714",
+      "development_rss_limit_bytes": 4000000000,
+      "run_timeout_seconds": 180,
+      "binary_sha256": "18aa4eeeca3483c2c9f2d4c66b7830896e8838d3e431b4c25e4c3f668f6354da",
+      "results": [
+        {
+          "name": "baseline",
+          "weights_sha256": "82f85e263aec98f787997d39a78062322f3b8074a00c9b65535c71fe560adb89",
+          "weights_bytes": 2934692,
+          "binary_sha256": "18aa4eeeca3483c2c9f2d4c66b7830896e8838d3e431b4c25e4c3f668f6354da",
+          "archive_bytes": 6060,
+          "exact_roundtrip_verified": true,
+          "encode_decode_prediction_traces_identical": true,
+          "encode": {
+            "exit_code": 0,
+            "wall_seconds": 22.453530667,
+            "peak_rss_bytes": 1642905600,
+            "sampled_peak_rss_bytes": 1626718208,
+            "failure": null
+          },
+          "decode": {
+            "exit_code": 0,
+            "wall_seconds": 21.467443499999998,
+            "peak_rss_bytes": 2045411328,
+            "sampled_peak_rss_bytes": 2005237760,
+            "failure": null
+          }
+        },
+        {
+          "name": "candidate",
+          "weights_sha256": "82f85e263aec98f787997d39a78062322f3b8074a00c9b65535c71fe560adb89",
+          "weights_bytes": 2934692,
+          "binary_sha256": "c4eeeef0863ac15b518571db309f213306b3b6dc82a9fedb8dbf3fd1e97d6945",
+          "archive_bytes": 6060,
+          "exact_roundtrip_verified": true,
+          "encode_decode_prediction_traces_identical": true,
+          "encode": {
+            "exit_code": 0,
+            "wall_seconds": 23.293124084,
+            "peak_rss_bytes": 1942913024,
+            "sampled_peak_rss_bytes": 1873051648,
+            "failure": null
+          },
+          "decode": {
+            "exit_code": 0,
+            "wall_seconds": 22.992808416000003,
+            "peak_rss_bytes": 1922596864,
+            "sampled_peak_rss_bytes": 1881931776,
+            "failure": null
+          }
+        }
+      ],
+      "status": "complete",
+      "archive_byte_change": 0,
+      "relative_archive_change_percent": 0.0,
+      "extra_weights_in_two_artifacts": 0
+    },
+    "gated": {
+      "purpose": "Full CMIX ensemble on a small framed fixture, with a Mac development RSS cap.\n\nArchive differences here use the transformer in the real mixers. This remains\na fresh-context component experiment, never a full enwik9 or qualifying score.\n",
+      "hutter_improvement_proven": false,
+      "fixture_bytes": 65792,
+      "fixture_sha256": "babdaa2b8734b820314af5ee24d9ef319b4fabbdf78f701b4a4c9321633af714",
+      "development_rss_limit_bytes": 4000000000,
+      "run_timeout_seconds": 180,
+      "binary_sha256": "18aa4eeeca3483c2c9f2d4c66b7830896e8838d3e431b4c25e4c3f668f6354da",
+      "results": [
+        {
+          "name": "baseline",
+          "weights_sha256": "82f85e263aec98f787997d39a78062322f3b8074a00c9b65535c71fe560adb89",
+          "weights_bytes": 2934692,
+          "binary_sha256": "18aa4eeeca3483c2c9f2d4c66b7830896e8838d3e431b4c25e4c3f668f6354da",
+          "archive_bytes": 6060,
+          "exact_roundtrip_verified": true,
+          "encode_decode_prediction_traces_identical": true,
+          "encode": {
+            "exit_code": 0,
+            "wall_seconds": 22.149964834000002,
+            "peak_rss_bytes": 1730428928,
+            "sampled_peak_rss_bytes": 1715552256,
+            "failure": null
+          },
+          "decode": {
+            "exit_code": 0,
+            "wall_seconds": 21.915587541,
+            "peak_rss_bytes": 1932427264,
+            "sampled_peak_rss_bytes": 1882259456,
+            "failure": null
+          }
+        },
+        {
+          "name": "candidate",
+          "weights_sha256": "82f85e263aec98f787997d39a78062322f3b8074a00c9b65535c71fe560adb89",
+          "weights_bytes": 2934692,
+          "binary_sha256": "d613f4859747bd0c3fd822dfa7d1e7b576c2eb6fdad02f58097897d07d089585",
+          "archive_bytes": 6060,
+          "exact_roundtrip_verified": true,
+          "encode_decode_prediction_traces_identical": true,
+          "encode": {
+            "exit_code": 0,
+            "wall_seconds": 23.490228375,
+            "peak_rss_bytes": 1843363840,
+            "sampled_peak_rss_bytes": 1792720896,
+            "failure": null
+          },
+          "decode": {
+            "exit_code": 0,
+            "wall_seconds": 22.202996208000002,
+            "peak_rss_bytes": 2010021888,
+            "sampled_peak_rss_bytes": 1992540160,
+            "failure": null
+          }
+        }
+      ],
+      "status": "complete",
+      "archive_byte_change": 0,
+      "relative_archive_change_percent": 0.0,
+      "extra_weights_in_two_artifacts": 0
+    }
+  },
+  "publication": {
+    "upstream_direct_push": "HTTP 403: authenticated account lacks upstream write access",
+    "fork": "https://github.com/arnav-khanna/fx2-cmix-T-ft8",
+    "branch": "codex/hutter-compliant-improvement",
+    "hutter_submission_made": false
   }
 }

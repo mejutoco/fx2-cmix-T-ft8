@@ -82,7 +82,9 @@ The optional `FX2T_SAFE_MIX` build maintains a Bayesian mixture of the unchanged
 and adapted predictions, with a vanishing fixed share. Both versions passed
 independent byte decoding and identical encode/decode probability traces. On two
 64K component slices the ungated head reduced transformer loss by only 0.044%
-and 0.026%. A calibration scale selected on the first slice improved the second
+and 0.026%. Their full-ensemble fixture archives both tied baseline at 6,060
+bytes (ungated and gated), with exact decoding and matching traces.
+A calibration scale selected on the first slice improved the second
 slice by 0.028%. These small changes do not establish the requested improvement.
 
 ## Mixed precision output head
@@ -258,6 +260,8 @@ record/rules before any public submission. Final native Linux execution and
 cross-CPU decoding remain pending; the Linux orchestration is not claimed to
 have been executed on this Mac.
 
-GitHub CLI authentication is currently unavailable on this machine. Changes are
-on local branch `codex/hutter-compliant-improvement`; nothing has been pushed or
-submitted to the prize committee.
+Direct pushes to `mejutoco/fx2-cmix-T-ft8` returned HTTP 403 for the current
+GitHub account. The development branch `codex/hutter-compliant-improvement`
+is prepared for publication through the
+[development fork](https://github.com/arnav-khanna/fx2-cmix-T-ft8).
+No submission to the prize committee has been made.
